@@ -12,15 +12,15 @@ namespace AplicacionesEscritorioCRUD.Contexto
         public DbSet<Clases.Estudiante> Estudiantes { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            // Configura la cadena de conexión a tu base de datos proyecto hecho en SQL Server
+            
             optionsBuilder.UseSqlServer("Server=PC6_LAB1\\MSSQLSERVER_2026;Database=MunozEstudiante072026;User Id=sa;Password=123456;TrustServerCertificate=True");
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configura las propiedades de la entidad Estudiante
+            
             modelBuilder.Entity<Clases.Estudiante>(entity =>
             {
-                entity.HasKey(e => e.Cedula); // Clave primaria
+                entity.HasKey(e => e.Cedula); 
                 entity.Property(e => e.Nombres).HasMaxLength(100);
                 entity.Property(e => e.Apellidos).HasMaxLength(100);
                 entity.Property(e => e.FechaNacimiento);
