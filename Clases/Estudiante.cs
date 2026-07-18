@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -35,9 +36,8 @@ namespace AplicacionesEscritorioCRUD.Clases
             this.semestre = semestre;
         }
 
-        public void actualizar(string cedula, string nombres, string apellidos, DateTime fechaNacimiento, string sexo, string estado_civil, bool es_becado, string direccion, string carrera, decimal costo_pension, int semestre)
+        public void actualizar(string nombres, string apellidos, DateTime fechaNacimiento, string sexo, string estado_civil, bool es_becado, string direccion, string carrera, decimal costo_pension, int semestre)
         {
-            this.cedula = cedula;
             this.nombres = nombres;
             this.apellidos = apellidos;
             this.fechaNacimiento = fechaNacimiento;
@@ -50,14 +50,23 @@ namespace AplicacionesEscritorioCRUD.Clases
             this.semestre = semestre;
         }
 
+        [Key]
         public string Cedula { get => cedula; }
+        [MaxLength(100)]
         public string Nombres { get => nombres; }
+
+        [MaxLength(100)]
         public string Apellidos { get => apellidos; }
         public DateTime FechaNacimiento { get => fechaNacimiento; }
+
+        [MaxLength(50)]
         public string Sexo { get => sexo; }
+        [MaxLength(50)]
         public string Estado_civil { get => estado_civil; }
         public bool Es_becado { get => es_becado; }
+        [MaxLength(200)]
         public string Direccion { get => direccion; }
+        [MaxLength(100)]
         public string Carrera { get => carrera; }
         public decimal Costo_pension { get => costo_pension; }
         public int Semestre { get => semestre; }

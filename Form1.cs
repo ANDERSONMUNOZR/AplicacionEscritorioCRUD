@@ -1,5 +1,6 @@
 using AplicacionesEscritorioCRUD.Clases;
 using AplicacionesEscritorioCRUD.Clases;
+using AplicacionesEscritorioCRUD.Contexto;
 using System.Diagnostics.Eventing.Reader;
 using System.Runtime.CompilerServices;
 
@@ -65,17 +66,24 @@ namespace AplicacionesEscritorioCRUD
                      decimal.Parse(this.txtPension.Text),
                      int.Parse(this.cmbSemestre.SelectedItem.ToString())
                     );
-                    Database.estudiantes.Add(objEstudiante);
+                    //Database.estudiantes.Add(objEstudiante);
+                    var contexto = new Context();
+                    contexto.Estudiantes.Add(objEstudiante);
+                    contexto.SaveChanges();
+
+
                     MessageBox.Show($"Estudiante {this.txtNombres.Text + " " + this.txtApellidos.Text} registrado correctamente", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     limpiar();
 
                 }
+
                 else if (Modo == "A")
                 {
-                    Estudiante estudiante_encontrado = Database.estudiantes.Find(x => x.Cedula == this.txtCedula.Text);
+                    var contexto = new Context();
+
+                    Estudiante estudiante_encontrado = contexto.Estudiantes.Find(this.txtCedula.Text);
                     estudiante_encontrado.actualizar(
-                    this.txtCedula.Text,
-                    this.txtNombres.Text,
+                     this.txtNombres.Text,
                      this.txtApellidos.Text,
                      this.dtpFechaNacimiento.Value,
                      this.rbMasculino.Checked ? "Masculino" : "Femenino",
@@ -84,15 +92,15 @@ namespace AplicacionesEscritorioCRUD
                      this.txtDireccion.Text,
                      this.cmbCarrera.SelectedItem.ToString(),
                      decimal.Parse(this.txtPension.Text),
-                     int.Parse(this.cmbSemestre.SelectedItem.ToString()) 
-);
-
+                     int.Parse(this.cmbSemestre.SelectedItem.ToString())
+                    );
+                    contexto.SaveChanges();
                     MessageBox.Show($"Estudiante {this.txtNombres.Text + " " + this.txtApellidos.Text} actualizado correctamente", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
-
             }
         }
+        
 
         private bool validar()
         {
@@ -166,18 +174,17 @@ namespace AplicacionesEscritorioCRUD
 
         private void btnConsultar_Click(object sender, EventArgs e)
         {
-            string cedula_ingresada = this.txtCedula.Text;
-            Estudiante estudianteEncontrado = Database.estudiantes.Find(x => x.Cedula == cedula_ingresada);
-
-            if (estudianteEncontrado == null)
+            var contexto = new Context();
+            String cedula_ingresada = this.txtCedula.Text;
+            Estudiante estudiante_encontrado = contexto.Estudiantes.Find(cedula_ingresada);
+            if (estudiante_encontrado == null)
             {
                 MessageBox.Show($"Estudiante con cédula {cedula_ingresada} no encontrado", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            llenarPantalla(estudianteEncontrado);
+            llenarPantalla(estudiante_encontrado);
             this.Modo = "A";
             this.txtCedula.Enabled = false;
-
         }
 
         private void llenarPantalla(Estudiante? estudiante_encontrado)
@@ -213,11 +220,12 @@ namespace AplicacionesEscritorioCRUD
             {
                 if (MessageBox.Show($"¿Está seguro que desea eliminar al estudiante {this.txtNombres.Text + " " + this.txtApellidos.Text}?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    Estudiante estudiante_encontrado = Database.estudiantes.Find(x => x.Cedula == this.txtCedula.Text);
-                    Database.estudiantes.Remove(estudiante_encontrado);
+                    Context contexto = new Context();
+                    Estudiante estudiante_encontrado = contexto.Estudiantes.Find(this.txtCedula.Text);
+                    contexto.Estudiantes.Remove(estudiante_encontrado);
+                    contexto.SaveChanges();
                     MessageBox.Show($"Estudiante {this.txtNombres.Text + " " + this.txtApellidos.Text} eliminado correctamente", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     limpiar();
-
                 }
 
             }

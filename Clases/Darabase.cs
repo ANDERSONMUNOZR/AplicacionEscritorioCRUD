@@ -1,5 +1,4 @@
-﻿using AplicacionesEscritorioCRUD.Clases; // Corregido el nombre del espacio de nombres
-using System;
+﻿using AplicacionesEscritorioCRUD.Clases; 
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
